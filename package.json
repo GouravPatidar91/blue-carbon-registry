@@ -1,0 +1,57 @@
+{
+  "name": "blue-carbon-registry",
+  "version": "1.0.0",
+  "description": "A blockchain-based blue carbon registry for tracking and trading carbon credits",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "smart-contracts"
+  ],
+  "scripts": {
+    "install-all": "npm install && npm run install:frontend && npm run install:backend && npm run install:contracts",
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && npm install",
+    "install:contracts": "cd smart-contracts && npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "deploy:contracts": "cd smart-contracts && npm run deploy:mumbai",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "test": "npm run test:contracts && npm run test:backend",
+    "test:contracts": "cd smart-contracts && npm test",
+    "test:backend": "cd backend && npm test",
+    "clean": "npm run clean:frontend && npm run clean:backend && npm run clean:contracts",
+    "clean:frontend": "cd frontend && rm -rf node_modules build",
+    "clean:backend": "cd backend && rm -rf node_modules dist",
+    "clean:contracts": "cd smart-contracts && rm -rf node_modules artifacts cache typechain typechain-types"
+  },
+  "keywords": [
+    "blockchain",
+    "carbon-credits",
+    "blue-carbon",
+    "polygon",
+    "ethereum",
+    "ipfs",
+    "climate",
+    "sustainability"
+  ],
+  "author": "Blue Carbon Registry Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/blue-carbon-registry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/blue-carbon-registry/issues"
+  },
+  "homepage": "https://github.com/your-username/blue-carbon-registry#readme"
+}
